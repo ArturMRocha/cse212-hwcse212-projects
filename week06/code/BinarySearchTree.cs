@@ -5,26 +5,19 @@ public class BinarySearchTree : IEnumerable<int>
     private Node? _root;
 
     /// <summary>
-    /// Insert a new node in the BST.
     /// </summary>
     public void Insert(int value)
     {
-        // Create new node
-        Node newNode = new(value);
-        // If the list is empty, then point both head and tail to the new node.
         if (_root is null)
         {
-            _root = newNode;
+            _root = new Node(value);
         }
-        // If the list is not empty, then only head will be affected.
         else
         {
             _root.Insert(value);
         }
     }
-
     /// <summary>
-    /// Check to see if the tree contains a certain value
     /// </summary>
     /// <param name="value">The value to look for</param>
     /// <returns>true if found, otherwise false</returns>

@@ -10,9 +10,12 @@ public static class Trees
     /// Length-1 used.
     /// </summary>
     public static BinarySearchTree CreateTreeFromSortedList(int[] sortedNumbers)
-    {
-        var bst = new BinarySearchTree(); // Create an empty BST to start with 
-        InsertMiddle(sortedNumbers, 0, sortedNumbers.Length - 1, bst);
+     {
+        var bst = new BinarySearchTree();
+        if (sortedNumbers is not null && sortedNumbers.Length > 0)
+        {
+            InsertMiddle(sortedNumbers, 0, sortedNumbers.Length - 1, bst);
+        }
         return bst;
     }
 
@@ -47,7 +50,21 @@ public static class Trees
     /// <param name="last">the last index in the sortedNumbers to insert</param>
     /// <param name="bst">the BinarySearchTree in which to insert the values</param>
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
-    {
-        // TODO Start Problem 5
+     {
+        if (first > last)
+        {
+            return;
+        }
+
+        int middle = first + (last - first) / 2;
+        
+        // Insere o elemento do meio, que se torna a raiz da subárvore
+        bst.Insert(sortedNumbers[middle]);
+        
+        // Constrói recursivamente a subárvore esquerda
+        InsertMiddle(sortedNumbers, first, middle - 1, bst);
+        
+        // Constrói recursivamente a subárvore direita
+        InsertMiddle(sortedNumbers, middle + 1, last, bst);
     }
 }

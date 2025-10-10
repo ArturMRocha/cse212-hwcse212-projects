@@ -11,19 +11,22 @@ public class Node
 
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        if (value == Data)
+        {
+            return;
+        }
 
         if (value < Data)
         {
-            // Insert to the left
+            // Inserir à esquerda
             if (Left is null)
                 Left = new Node(value);
             else
                 Left.Insert(value);
         }
-        else
+        else // O valor é maior que Data
         {
-            // Insert to the right
+            // Inserir à direita
             if (Right is null)
                 Right = new Node(value);
             else
@@ -33,13 +36,36 @@ public class Node
 
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        if (value == Data)
+        {
+            return true;
+        }
+
+        if (value < Data)
+        {
+            if (Left is null)
+                return false;
+            else
+                return Left.Contains(value);
+        }
+        else 
+        {
+            if (Right is null)
+                return false;
+            else
+                return Right.Contains(value);
+        }
     }
 
     public int GetHeight()
-    {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+     {
+        // Calcula a altura da subárvore esquerda. Se Left for null, a altura é 0.
+        int leftHeight = Left?.GetHeight() ?? 0;
+
+        // Calcula a altura da subárvore direita. Se Right for null, a altura é 0.
+        int rightHeight = Right?.GetHeight() ?? 0;
+
+        // A altura do nó atual é 1 (para contar a si mesmo) mais a altura da maior subárvore.
+        return 1 + Math.Max(leftHeight, rightHeight);
     }
 }
